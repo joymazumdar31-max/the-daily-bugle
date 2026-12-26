@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bugle-bg: #F8FAFC;
+    --bugle-surface: #FFFFFF;
+    --bugle-navy: #102A43;
+    --bugle-blue: #2563EB;
+    --bugle-ink: #172B4D;
+    --bugle-muted: #64748B;
+    --bugle-border: #E2E8F0;
+  }
+
+  .dark {
+    --bugle-bg: #0B1622;
+    --bugle-surface: #112031;
+    --bugle-navy: #E2E8F0;
+    --bugle-blue: #60A5FA;
+    --bugle-ink: #F1F5F9;
+    --bugle-muted: #94A3B8;
+    --bugle-border: #1E3348;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bugle-bg);
+    color: var(--bugle-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: #DBEAFE;
+    color: #102A43;
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply mx-auto w-full max-w-editorial px-4 sm:px-6 lg:px-8;
+  }
+
+  .editorial-rule {
+    @apply border-t border-bugle-border dark:border-slate-800;
+  }
+
+  .editorial-double-rule {
+    border-top: 2px solid #102A43;
+    border-bottom: 1px solid #CBD5E1;
+    height: 5px;
+  }
+
+  .dark .editorial-double-rule {
+    border-top-color: #94A3B8;
+    border-bottom-color: #334155;
+  }
+
+  .section-kicker {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-bugle-blue dark:text-blue-400;
+  }
+
+  .wiki-contextual-link {
+    @apply text-bugle-blue underline decoration-bugle-blue/35 decoration-[1px] underline-offset-[3px] transition-colors duration-editorial hover:text-bugle-blue-dark hover:decoration-bugle-blue dark:text-blue-400 dark:decoration-blue-400/40 dark:hover:text-blue-300;
+  }
+}
